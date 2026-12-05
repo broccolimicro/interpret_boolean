@@ -34,7 +34,7 @@ bool ExpressionImporter::is_lvalue(const parse_expression::expression &syntax) c
 	return syntax.level >= expression_config::cfg->lvalueLevel;
 }
 
-std::string ExpressionImporter::import_term(const parse_expression::expression::argument &syntax, tokenizer *tokens) const {
+std::string ExpressionImporter::import_term(const parse_expression::expression::argument &syntax, tokenizer *tokens, int arg) const {
 	if (syntax.type < 0 or syntax.type >= (int)expression_config::cfg->literals.size() or not syntax.ptr) {
 		return "gnd";
 	}
@@ -199,7 +199,7 @@ boolean::cube CompositionImporter::import_assignment(const assignment &syntax, t
 	return boolean::cube();
 }
 
-boolean::cover CompositionImporter::import_term(const parse_expression::expression::argument &syntax, tokenizer *tokens) const {
+boolean::cover CompositionImporter::import_term(const parse_expression::expression::argument &syntax, tokenizer *tokens, int arg) const {
 	if (syntax.type < 0 or syntax.type >= (int)expression_config::cfg->literals.size() or not syntax.ptr) {
 		return boolean::cover();
 	}
